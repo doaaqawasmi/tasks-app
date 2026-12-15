@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <div class="page__inner">
+      <h1 class="page-title">Tasks</h1>
+
+      <div class="toolbar">
+        <label class="field">
+          <span class="sr-only">Search tasks</span>
+          <input id="search" type="search" placeholder="Search your Tasks here..." autocomplete="off">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </label>
+        <label class="field">
+          <span class="sr-only">Assign to</span>
+          <select id="assignee">
+            <option value="">Assign To</option>
+          </select>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 10.5l4 4 4-4"/></svg>
+        </label>
+        <button id="create-task" class="btn btn--navy" type="button">Create Task</button>
+      </div>
+
+      <div id="tabs" class="tabs" role="tablist" aria-label="Filter by status"></div>
+
+      <p id="empty" class="empty" hidden>No tasks match your search.</p>
+      <div id="grid" class="grid" role="tabpanel" aria-labelledby="tab-all"></div>
+    </div>
+  </main>
+
+  <!-- Create task popup -->
+  <dialog id="create-dialog" class="modal" aria-labelledby="create-title">
+    <form method="dialog" id="create-form">
+      <button class="icon-btn icon-btn--close" type="button" data-close aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h2 id="create-title" class="modal__title">New Task</h2>
+      <label class="modal__label">Task Name
+        <input name="title" type="text" required autocomplete="off">
+      </label>
+      <label class="modal__label">Email or Username of User to Assign Task
+        <input name="assignee" type="text" autocomplete="off">
+      </label>
+      <button class="btn btn--blue modal__submit" type="submit" disabled>Create Task</button>
+    </form>
+  </dialog>
+
+  <script src="js/store.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>
